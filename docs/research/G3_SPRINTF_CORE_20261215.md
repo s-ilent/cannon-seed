@@ -15,7 +15,7 @@ func_8004803C.s, an 88-row band spanning 0x8004803C..0x80048D90
 full per-row decode remains a queued pass — this note pins the entry,
 the ABI and the census.)
 
-- The ABI is pinned at five call sites (§3): a0 = the output buffer,
+- The ABI is pinned at six call sites (§3): a0 = the output buffer,
   a1 = a .rodata format string, a2/a3/stack = the varargs.
 - The head: the first format byte is loaded (lb) and stored to a local;
   **a NUL byte bails immediately** (to the 4-byte func_80048D8C); the
@@ -60,7 +60,8 @@ the arithmetic and wrong about the consequence.)
   write-only-artifact class the campaign keeps meeting (pass 70's
   publish-only cells).
 
-## 3. The five call sites — four live panels and one debug overlay
+## 3. The six call sites — four live panels, one debug overlay, one
+## save-name builder
 
 | site | buffer | format | value | consumer |
 |------|--------|--------|-------|----------|
@@ -69,6 +70,12 @@ the arithmetic and wrong about the consequence.)
 | func_80047814 (HUD cluster) | global D_801651F0 | "%08ld" (D_800ABA7C) | SUM of mirror record+0x4 words (0x10 stride, a0+1 records) × 10 | consumer not traced this pass |
 | func_80047928 (HUD cluster) | stack sp+0x10 | "%06d" (D_800ABA84) | mirror record+0x4 word × 10 | merged tail (same shape as 472DC) |
 | func_800232D0 (boot TU func_80022AFC.s) | global D_800CC5E4 | "MAP COUNTER = %d" (D_800200CC) | lhu D_800ABFA4 | drawn via func_80024414(a1=1, a2=0x3C, a3=0x60) |
+| (the code-as-data band, raw jal 0x0C01200F at 0x800229CC — added by pass 84) | global 0x800CD614 | "\\DRAGOON\\%s%d.DAT;1" (D_80020098) | the partner-name buffer + the save slot | the save-file name builder; see G3_PILOT_FLAG_BAND_20261215.md §3 |
+
+(Six sites total; this note's original five missed the band's raw-word
+jal because named-ref greps cannot see calls living in data rows — the
+raw-word jal sweep is now part of the census method, recorded in pass
+84 §3.)
 
 Details that pin the semantics:
 
