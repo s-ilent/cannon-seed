@@ -284,3 +284,27 @@ pass 105/rewind lane); the reduced-setter pair's two record banks
 profile-writer fleet's per-site value sources (the stack-cell id at
 0x800240C8 and each block's value registers); func_8002FFB8's EU/org
 twins; D_800ABF9C/D_800ABFFC/D_800ABE34's consumers.
+
+## 9. POST-COMMIT REVALIDATION (same window) — all byte-facts stand
+against the TRUE baselines
+
+The window OPENED with the woven-era MODE2-framed dumps in baselines/
+(the audit's MISMATCH signature: rehydrate had run BEFORE the origin
+reset, violating the fire-50 order law — repaired mid-window by
+re-running rehydrate post-reset, restoring 8/8 MATCH). Every decode
+above ran against the stale files' DEFRAMED payloads. After the restore,
+each key byte-fact was re-verified directly against the TRUE de-framed
+payloads: the getter-twin prologue words at all eight twin sites
+(word-exact, every module), the walk's LUT reader/writer call sites
+(jal targets 0x80028330/0x800282E4), the config-preset literals
+(ori 0x12A9/0x0B32 and the nine ladder oris with their flags=3 delays),
+the setter head (0x27BDFFE8) and its 0x49 bound, the boot driver's
+raw-word-jal to 0x80030838 with the a0=0 delay (0x00002021), the
+corner-test andi s0,0xFD / ori s0,0x4 arms, the rewind accumulator
+checks with all five mask arguments (3/0xC/0x30/0xF/0x30), and the
+apply loop's slti-4 + bne back-edge to 0x80023EC0. VERDICT: the stale
+deframed view is byte-identical to the TRUE payload in every checked
+region — the file-level sha1 mismatch lives in the framing bytes and in
+the stale view's truncated tail (0x79E40 vs the true 0x8C000; the
+addresses this pass reads all sit below the truncation). No decode
+changes; no errata to this note.
