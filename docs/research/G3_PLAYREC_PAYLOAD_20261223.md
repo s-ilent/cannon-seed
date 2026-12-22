@@ -281,3 +281,66 @@ record-build equivalents (pass 132's open (f), unchanged).
   two bands, then j func_80045B8C — consistent with pass 131's blob
   reading; the memset arm and the blob are the same program in two
   skins.
+
+## 11. Addendum — the D_800CFA54 band BUILDER decoded (open (a')'s
+     producer side; same window, second commit)
+
+The exporter func_800264C0's enclosing function is **func_80026268(a0,
+a1)** (0x70 bytes): the prologue maps the two IN pointers —
+`addu $s7, $a0; addu $fp, $a1` — so the (base, count) handoff rides
+the caller's out-pointers through s7/fp, and the tail func_800264C0
+(same frame) fills them.  func_80026268's build program:
+
+1. get_game_info(6) -> s5 (the pilot filter), get_game_info(7) -> s6
+   (the completion-bit mask); s2 = **D_80076C7C** = the PILOT TABLE:
+   {&"NONE", 0} {&"FRANK", 0} {&"REIKO", 1} {&"JOHNSON", 2}
+   {&"SHARK", 0x00040004} terminator -1 (8-byte stride {ptr, flag};
+   strings at D_800AB2C4/B2CC/B2D4/B2DC/B2E4).
+2. func_800262D8/func_80026304 (the walk): for each table row until
+   the -1 terminator: keeps rows whose flag passes the s6 mask
+   (`and v0, s6, flag` != 0) OR whose +2 halfword passes the s5 filter
+   (`slt s5, v0` taken); keeps -> **strcpy(D_800CFA54 + s3·0x14,
+   [s2])** = the pilot NAME inline at record +0x00, then +0x0C = 2,
+   +0x10 = -1 (s4).  (The +0x04/+0x08 fields stay unwritten for table
+   records — the pass-132 "+0x08 unwritten" observation generalizes.)
+3. func_80026354/func_80026380 (the mission-name gate): get_game_info(0)
+   (the mission flag), func_80045BAC() = the E02 getter (pass 132's
+   twin); the visible fall-through path can NEVER reach the
+   gate-record builder (the bne/beqz chain forces E02 == 1 AND
+   E02 == 0 simultaneously) — func_80026390 is entered ONLY from the
+   dispatcher outside the carved corpus (no jal/branch refs in the
+   corpus; zero refs to func_80026354/func_80026380 too — the whole
+   builder cluster shares the walk tick's dispatcher gap).
+4. func_80026390 (the gate-record builder, dispatcher-entered):
+   +0x00 = lw [gp+0x80] AND +0x04 = lh [gp+0x84] — with the g3_jp gp
+   anchor 0x800AB9E8 these are **D_800ABA68** = the string "NONE" —
+   the gameinfo id-4 mission-name buffer (pass 85: branch-A faults
+   store set_game_info(4, &"NONE"); pass 87: the selector latches
+   record+2 into it).  So the gate record copies the CURRENT MISSION
+   NAME inline as a 6-byte word+halfword pair, +0x0C = func_80045C10()
+   = lh E06 (the slot), +0x10 = 0.  Pass 132's "the pass-79
+   reset-string pointer" gloss CORRECTED: it is the mission name.
+5. func_800263F4 (the census append): get_game_info(0), then
+   func_8002B22C(-1, flag, s5, sp+0x20, out sp+0x24/28/2C) — pass 85's
+   per-pilot census builder (the save-file name dispatch); if the
+   [sp+0x2C] count > 0, a stride-0x14 copy loop appends its records
+   (+0x0C/+0x10 from the census list).
+6. Tail func_800264C0: `[s7] = &D_800CFA54; [fp] = s3 (the count)`.
+
+So the band = the **mission-end pilot roster**: the filtered pilot
+names (from the table, flags {0, 0, 1, 2, 0x14}), the current mission
+name (the gate record), and the per-pilot census records; the receiver
+(the dispatcher outside the carved rows) reads them through the two
+out-pointers.  Record shapes: table = {name inline 8B, -, -, 2, -1};
+gate = {mission name 6B word+halfword, ..., E06, 0}; census = {name,
+..., slot, word} from func_8002B22C's list.  The +0x08 field stays
+UNWRITTEN by all three builders (the pass-132 open narrows but does
+not close: the receiver may write it behind the handoff).  The EU/menu
+equivalents (pass 132's open (f)) keep the same signature shape where
+present; the menus/boots do not carry the 0x80/0x84($gp) gate-record
+signature — their rosters are built differently (still open).
+
+Banked in scripts/pass133_playrec_payload.py (section F/G/H/I) plus
+this hand decode; the script output printed the pilot-table walk
+context via the section-A printf users and the D_80076C7C census.
+
