@@ -2,6 +2,9 @@
 
 **Reviewed 2026-11-22** against the source-only CI/toolchain cleanup
 (`dfd10e79`, `2d5e0673`) and subsequent mapped-code coverage research.
+**Re-run 2026-12-24**: the L1 guarded-toolchain attestation re-executed
+8/8 GREEN at `6438d40b` — the first full retail verification at a HEAD
+carrying the CI/toolchain merges.
 This document is the **current orientation page**, not a running log;
 recompute live metrics on HEAD before making a matching claim. For actionable work see
 [WORK_QUEUE.md](WORK_QUEUE.md); for historical evidence and experiment
@@ -20,9 +23,9 @@ cross-region comparison and remains a separate binary oracle.
 | Signal | Last grounded status | What it establishes |
 | --- | --- | --- |
 | Source-only GitHub Actions | Green on `2d5e0673`, 2026-11-21 UTC | Python suite, syntax, debt ratchets, source census; **not** retail matching |
-| Full retail SHA-1 image verification | **Reported 8/8 GREEN** in [TASKS.md, 2026-11-21, cron-202611211415](TASKS.md), at `a13c6f92` | Historical environment-specific evidence; **not rerun** after the CI/toolchain merges |
-| Baseline witness | **Reported 8/8 STRICT** in the same historical run | Historical copies matched `config/sha1/*.sha1`; current host must re-witness |
-| Current effective build preflight | Merged `2d5e0673` | Refuses missing/unattested guarded GCC, wrong maspsx patch/revision, binutils or Python versions; needs exercise in provisioned build host |
+| Full retail SHA-1 image verification | **8/8 GREEN re-run 2026-12-24** in [TASKS.md, cron-202612240610](TASKS.md), at `6438d40b` | First post-merge rerun: guarded cc1 (guards 1-4), pinned patched maspsx, preflight PASS, all eight images byte-exact against the witnessed baselines |
+| Baseline witness | **8/8 STRICT re-witnessed 2026-12-24** at `6438d40b` | Current host's `baselines/` match `config/sha1/*.sha1` (extract-twin restore after the recurring woven-era rollback) |
+| Current effective build preflight | **PASS exercised 2026-12-24** at `6438d40b` | Refuses missing/unattested guarded GCC, wrong maspsx patch/revision, binutils or Python versions; exercised green on the provisioned build host (persistent venv) |
 | Function progress | ~873/26,078 counted target-specific function instances (~3.35%) in the 2026-11-22 source-only census | **Heuristic**: C definitions vs assembly glabels, counts shared sources per target; not semantic-C completion |
 | **Mapped byte coverage (source-only)** | **4.71%** of YAML-mapped C+ASM bytes belong to C rows across eight target instances (first 2026-11-22 coverage run) | Distinct from function counts; the segmentation may hide executable code in data rows |
 | **SDK vs unattributed origins** | C share **9.18%** of SDK-evidenced mapped code vs **1.60%** of origin-unattributed mapped code | SDK evidence comes from committed member anchors; unassigned code is **not yet proven game code** |
