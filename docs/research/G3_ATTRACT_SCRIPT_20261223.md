@@ -174,10 +174,17 @@ point the ending rows (VICTORY 9 / DEFEAT 10 / DEAD 11) play.
 
 ## 7. Opens / Next
 
-1. The scene-queue DRAIN: who consumes D_800CD3E4 (the strcat buffer)
-   — the receiver behind the handoff (same class as pass 133's band
-   receiver; a runbook/disc-return sweep target, though a corpus
-   search for D_800CD3E4 readers may close it offline — NOT yet run).
+1. The scene-queue DRAIN: CLOSED AS A NEGATIVE (same-window
+   addendum): D_800CD3E4 carries exactly THREE named sites in g3_jp —
+   the two strcat writes inside func_80022DE0 and the
+   `sb $zero` CLEAR that opens func_80022FE4 (the scene/level INIT
+   function, which also calls func_8002DFD8 — the pass-6 comm-buffer
+   consumer — and func_8002F200 over the D_8016AF20 record array) —
+   and ZERO readers in the carved corpus.  The drain consumer sits
+   behind the handoff (the dispatcher-gap class), same as pass 133's
+   band receiver; a runbook/disc-return sweep item.  The other
+   modules' twin buffers are at different addresses (no D_800CD3E4
+   spelling outside g3_jp).
 2. The KICHIKUN/HAMMERHEAD/DOLDOVA beat bodies: what the per-stage
    steps stage (the scene names map to the stage sequence; the
    per-step sub-gates D_800AC40C/D_800AC0B4/D_800AC59C are the
