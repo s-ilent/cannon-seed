@@ -306,3 +306,20 @@ demo-request walkers' phase gates; (11) SLAVE_MISSION/SLAVE_TITLE
 assignment (pass 138's reopen); (12) links return -> fresh-set
 FIRST, then runbook Phase A/B (ladder CLOSED, C owner-gated);
 (13) the standing fresh-set request (day ~73).
+
+## 13. ADDENDUM (same window): the sprintf %s provenance
+
+The init trace resolves the %s half of queue item (3): at @3A44
+the init calls the accessor `func_800265EC(0x4)` and takes the
+return as s1 (@3A50 `addu s1, v0, zero`) — the string the whole
+strcmp chain tests (D_800B7FD0 @3A5C, D_800B7FD8 @3A78,
+D_800B7FE0 @3A94-class, D_800B7FE8 @3AB0-class) and that reaches
+func_800454D8 as the %s.  The same slot 4 is written back on the
+staging-load success path (func_80026238(4, D_800B7FF8) @3C1C):
+accessor slot 4 IS the C_GUNNER-class name token, func_800265EC =
+the getter and func_80026238 = the setter of one registry family,
+and s2 = `func_800265EC(0x3)` (@3A34) is the success constant the
+func_8002C1C8 path compares against.  The four comparison cells
+(D_800B7FD0/B7FD8/B7FE0/B7FE8) and the %d argument (a3 is not
+re-set at the 80023340 call site — a stale register at runtime)
+remain the open residue of item (3).
