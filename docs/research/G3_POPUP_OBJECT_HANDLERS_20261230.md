@@ -34,7 +34,8 @@ body = the func_80042908 twin). Both remain parked read-only for curation.
   0x8004151C}: index 0 = the skip arm (s1 += 1 only), 1 and 7 -> jal
   func_80042874(a0 = s0), 2..6 -> jal func_800427E4(a0 = s0).
 - The class byte is the ALLOCATOR's free marker too: func_80032510 walks
-  0xAC stride while lh +0 != 0; a free slot (class 0) gets fA8 = 0, f30 = -1.
+  0xAC stride while lh +0 != 0; a free slot (class 0) gets fA8 = 0x64 (100,
+  erratum corrected by pass 162 — the seed value, not 0), f30 = -1.
 - The pool: D_80178CC8..D_8017BE80 = 0x31B8 = 74 objects of 0xAC
   (func_800324BC(start) = the forward allocator with the end pinned at
   D_8017BE80; func_800324E4(end) = the reverse allocator rooted at
@@ -70,7 +71,8 @@ f30 = MODEL KEY (lhu'd by the type-3 appender), f38/f40 = velocity words,
 f42 = the fE step, f48/f50 = crossing limits, f4A/f4E/f52 = velocity triple,
 f5C/f60 = allocator zeroes, f66 = the countdown seed, f6C/f70/f72/f74 =
 class-0x38/transform fields, f76 = THE PARAM (stream-written), f78 = ramp,
-f7A/f7C/f7E/f80 = the shadow cells, f84 = spawn flag, fA8 = allocator zero.
+f7A/f7C/f7E/f80 = the shadow cells, f84 = spawn flag, fA8 = allocator seed
+0x64 (100 — erratum corrected by pass 162).
 
 - func_80042908 (jtbl state 0, the 0x7000 spawner): f30 = f76 + 0x2F; f66 =
   D_80098378[f76 & 7] (delay-stored around the jal func_80042D28); f6 = lhu
@@ -199,7 +201,8 @@ f7A/f7C/f7E/f80 = the shadow cells, f84 = spawn flag, fA8 = allocator zero.
 ## 7. The allocation layer (who makes the objects)
 
 - func_800324BC(start)/func_800324E4(end) -> func_80032510: walk 0xAC stride
-  while lh +0 != 0 and ptr < end; a free slot (class 0) -> fA8 = 0, f30 = -1,
+  while lh +0 != 0 and ptr < end; a free slot (class 0) -> fA8 = 0x64 (100 —
+  the pass-162 erratum correction; the beqz delay slot's ori 0x64), f30 = -1,
   return the pointer. Pool = D_80178CC8..D_8017BE80 (74 × 0xAC).
 - func_8003AF10(parent, obj, rec) = the CLASS-0x38 initializer (a third
   family the popup walk skips via its > 7 guard): f0 = 0x38, f28 = 0, the
